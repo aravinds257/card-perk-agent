@@ -10,8 +10,10 @@ import {
 
 const STORAGE_KEY = 'cardwise_agent_state_v1';
 const THEME_KEY = 'cardwise_theme_v1';
+const COUNTRY_KEY = 'cardwise_country_v1';
 
 const state = loadState();
+let selectedCountry = localStorage.getItem(COUNTRY_KEY) || 'UK';
 let offerFilter = 'all';
 
 function defaultState() {
@@ -77,6 +79,7 @@ const offerCategorySelect = document.getElementById('offerCategory');
 const exportBtn = document.getElementById('exportBtn');
 const importInput = document.getElementById('importInput');
 const themeToggleBtn = document.getElementById('themeToggleBtn');
+const countrySelect = document.getElementById('countrySelect');
 
 // Helper: create element with text & classes safely
 function el(tag, className, text) {
@@ -286,14 +289,13 @@ function renderChat() {
 
     if (msg.showOnboardingPicks) {
       const picks = el('div', 'onboarding-picks');
-      const quickCards = [
-        'amex-gold-uk',
-        'ba-amex-pp-uk',
-        'chase-uk-debit',
-        'barclaycard-avios-plus-uk',
-        'hsbc-premier-uk',
-        'amex-plat-uk'
-      ];
+      const quickByCountry = {
+        UK: ['amex-gold-uk', 'amex-plat-cashback-uk', 'ba-amex-pp-uk', 'barclaycard-platinum-uk', 'chase-uk-debit', 'hsbc-premier-uk'],
+        US: ['amex-gold-us', 'chase-sapphire-preferred'],
+        IN: ['hdfc-infinia'],
+        ALL: ['amex-gold-uk', 'amex-plat-cashback-uk', 'ba-amex-pp-uk', 'chase-uk-debit', 'amex-gold-us', 'hdfc-infinia']
+      };
+      const quickCards = quickByCountry[selectedCountry] || quickByCountry.UK;
       for (const id of quickCards) {
         const card = CARD_CATALOG.find((c) => c.id === id);
         if (!card) continue;
@@ -544,7 +546,7 @@ function handleUserInput(rawText) {
     /\b(i have|i own|i use|add|got a|got an|my cards?)\b/i.test(lower) &&
     !/\b(which card|should i use|what card|buying|purchase|spend|spending|paying|for \$|for £)\b/i.test(lower);
 
-  const matchedCards = matchCatalogCards(text);
+  const matchedCards = matchCatalogCards(text, selectedCountry);
   if (matchedCards.length > 0 && (looksLikeAddCard || state.cards.length === 0)) {
     const addedNames = [];
     const alreadyNames = [];
@@ -624,10 +626,11 @@ function renderCatalogList(query) {
   const q = query.trim().toLowerCase();
   const filtered = CARD_CATALOG.filter(
     (c) =>
-      !q ||
-      c.name.toLowerCase().includes(q) ||
-      c.issuer.toLowerCase().includes(q) ||
-      c.region.toLowerCase().includes(q)
+      (selectedCountry === 'ALL' || c.region === selectedCountry) &&
+      (!q ||
+        c.name.toLowerCase().includes(q) ||
+        c.issuer.toLowerCase().includes(q) ||
+        c.region.toLowerCase().includes(q))
   );
 
   for (const card of filtered) {
@@ -889,5 +892,14 @@ importInput.addEventListener('change', async (e) => {
 });
 
 // Boot
+countrySelect.value = selectedCountry;
+countrySelect.addEventListener('change', (e) => {
+  selectedCountry = e.target.value;
+  localStorage.setItem(COUNTRY_KEY, selectedCountry);
+  if (addCardDialog.open) {
+    renderCatalogList(catalogSearchEl.value);
+  }
+  renderChat();
+});
 initTheme();
 renderAll();

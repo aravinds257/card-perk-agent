@@ -293,7 +293,7 @@ export function evaluatePurchase(query, wallet) {
   };
 }
 
-export function matchCatalogCards(text) {
+export function matchCatalogCards(text, country = 'UK') {
   const lower = text.toLowerCase();
   const matches = [];
 
@@ -328,21 +328,21 @@ export function matchCatalogCards(text) {
     'monzo-uk': ['monzo', 'monzo perks', 'monzo max'],
     'starling-uk': ['starling', 'starling bank'],
     'revolut-uk': ['revolut'],
-    'amex-gold-us': ['amex gold us'],
+    'amex-gold-us': ['amex gold', 'amex gold us', 'american express gold'],
     'chase-sapphire-preferred': ['sapphire preferred', 'csp'],
     'hdfc-infinia': ['infinia', 'hdfc infinia']
   };
 
-  for (const card of CARD_CATALOG) {
+  const pool = country === 'ALL'
+    ? CARD_CATALOG
+    : CARD_CATALOG.filter((c) => c.region === country);
+
+  for (const card of pool) {
     const cardAliases = aliases[card.id] || [card.name.toLowerCase()];
     if (
       lower.includes(card.name.toLowerCase()) ||
       cardAliases.some((alias) => lower.includes(alias))
     ) {
-      // Avoid matching US cards unless explicitly requested
-      if (card.region === 'US' && !lower.includes('us') && !lower.includes('sapphire')) {
-        continue;
-      }
       matches.push(card);
     }
   }

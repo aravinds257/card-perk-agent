@@ -127,6 +127,18 @@ body {
   color: var(--accent);
 }
 
+.country-select {
+  padding: 0.36rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-alt);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
 /* Buttons */
 .btn {
   display: inline-flex;
