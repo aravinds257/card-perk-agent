@@ -325,6 +325,34 @@ export const CARD_CATALOG = [
     ]
   },
   {
+    id: 'chase-uk-credit',
+    name: 'Chase UK Credit Card',
+    issuer: 'Chase UK',
+    network: 'Mastercard',
+    region: 'UK',
+    currency: 'GBP',
+    pointName: '0% FX / 0% Purchase',
+    pointValueCents: 1.0,
+    annualFee: '£0',
+    theme: 'linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 60%, #0f172a 100%)',
+    textColor: '#ffffff',
+    rates: {
+      travel: 0.5,
+      other: 0.25
+    },
+    builtInOffers: [
+      {
+        id: 'chase-uk-credit-0fx',
+        title: '0% Foreign Transaction Fees',
+        merchant: 'Abroad / Foreign Currency',
+        category: 'travel',
+        type: 'percent',
+        value: 2.99,
+        description: 'Fee-free spending abroad at Mastercard exchange rates with 0% intro purchases.'
+      }
+    ]
+  },
+  {
     id: 'chase-uk-debit',
     name: 'Chase UK Debit Card',
     issuer: 'Chase UK',
