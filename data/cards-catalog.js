@@ -609,14 +609,14 @@ export const CARD_CATALOG = [
   },
   {
     id: 'monzo-uk',
-    name: 'Monzo Debit (Perks / Max)',
+    name: 'Monzo Perks / Max (Debit)',
     issuer: 'Monzo UK',
     network: 'Mastercard',
     region: 'UK',
     currency: 'GBP',
     pointName: 'Cashback / Perks',
     pointValueCents: 1.0,
-    annualFee: '£0–£17/mo',
+    annualFee: '£7–£17/mo',
     theme: 'linear-gradient(135deg, #f97316 0%, #ea580c 60%, #9a3412 100%)',
     textColor: '#ffffff',
     rates: {
@@ -631,6 +631,234 @@ export const CARD_CATALOG = [
         type: 'credit',
         value: 3,
         description: 'Weekly hot drink or sausage roll perk on Monzo Perks/Max.'
+      },
+      {
+        id: 'monzo-vue',
+        title: 'Monthly Vue Cinema Ticket',
+        merchant: 'Vue',
+        category: 'entertainment',
+        type: 'credit',
+        value: 8,
+        description: '1 free Vue cinema ticket every month with Monzo Perks/Max.'
+      },
+      {
+        id: 'monzo-railcard',
+        title: 'Annual Railcard (1/3 off Rail)',
+        merchant: 'Trainline / National Rail',
+        category: 'transit',
+        type: 'percent',
+        value: 33,
+        description: 'Includes a free annual UK Railcard saving 1/3 on eligible rail fares.'
+      }
+    ]
+  },
+  {
+    id: 'santander-edge-debit-uk',
+    name: 'Santander Edge Debit Card',
+    issuer: 'Santander UK',
+    network: 'Mastercard',
+    region: 'UK',
+    currency: 'GBP',
+    pointName: 'Cashback',
+    pointValueCents: 1.0,
+    annualFee: '£3/mo',
+    theme: 'linear-gradient(135deg, #dc2626 0%, #991b1b 60%, #450a0a 100%)',
+    textColor: '#ffffff',
+    rates: {
+      groceries: 1,
+      gas: 1,
+      transit: 1,
+      other: 0.2
+    },
+    builtInOffers: [
+      {
+        id: 'santander-edge-1pct',
+        title: '1% Cashback on Groceries & Travel',
+        merchant: 'Supermarkets / Fuel / Trains',
+        category: 'groceries',
+        type: 'percent',
+        value: 1,
+        description: '1% cashback (up to £10/month) on supermarket, fuel, and train/bus spend.'
+      }
+    ]
+  },
+  {
+    id: 'barclays-blue-uk',
+    name: 'Barclays Blue Rewards Debit',
+    issuer: 'Barclays UK',
+    network: 'Visa',
+    region: 'UK',
+    currency: 'GBP',
+    pointName: 'Cashback Rewards',
+    pointValueCents: 1.0,
+    annualFee: '£5/mo',
+    theme: 'linear-gradient(135deg, #0284c7 0%, #0369a1 60%, #0c4a6e 100%)',
+    textColor: '#ffffff',
+    rates: {
+      other: 0.25
+    },
+    builtInOffers: [
+      {
+        id: 'barclays-appletv',
+        title: 'Apple TV+ Included',
+        merchant: 'Apple TV+',
+        category: 'streaming',
+        type: 'credit',
+        value: 8.99,
+        description: 'Complimentary Apple TV+ subscription with Barclays Blue Rewards.'
+      }
+    ]
+  },
+  {
+    id: 'lloyds-debit-uk',
+    name: 'Lloyds Bank Debit (Everyday Offers)',
+    issuer: 'Lloyds Bank UK',
+    network: 'Visa',
+    region: 'UK',
+    currency: 'GBP',
+    pointName: 'Everyday Offers',
+    pointValueCents: 1.0,
+    annualFee: '£0–£3/mo',
+    theme: 'linear-gradient(135deg, #15803d 0%, #166534 60%, #052e16 100%)',
+    textColor: '#ffffff',
+    rates: {
+      other: 0.2
+    },
+    builtInOffers: [
+      {
+        id: 'lloyds-everyday-offers',
+        title: 'Everyday Offers (Up to 15% Cashback)',
+        merchant: 'Selected UK Retailers',
+        category: 'online_shopping',
+        type: 'percent',
+        value: 5,
+        description: 'Activate targeted cashback offers in the Lloyds app for supermarkets & dining.'
+      }
+    ]
+  },
+  {
+    id: 'halifax-reward-uk',
+    name: 'Halifax Reward Debit Card',
+    issuer: 'Halifax UK',
+    network: 'Mastercard',
+    region: 'UK',
+    currency: 'GBP',
+    pointName: 'Cashback Extras',
+    pointValueCents: 1.0,
+    annualFee: '£3/mo',
+    theme: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 60%, #1e3a8a 100%)',
+    textColor: '#ffffff',
+    rates: {
+      other: 0.2
+    },
+    builtInOffers: [
+      {
+        id: 'halifax-cashback-extras',
+        title: 'Cashback Extras (Up to 15%)',
+        merchant: 'Selected UK Retailers',
+        category: 'online_shopping',
+        type: 'percent',
+        value: 5,
+        description: 'Activate targeted retailer cashback offers in the Halifax app.'
+      }
+    ]
+  },
+  {
+    id: 'natwest-debit-uk',
+    name: 'NatWest / RBS Debit (MyRewards)',
+    issuer: 'NatWest / RBS UK',
+    network: 'Mastercard',
+    region: 'UK',
+    currency: 'GBP',
+    pointName: 'MyRewards',
+    pointValueCents: 1.0,
+    annualFee: '£0–£2/mo',
+    theme: 'linear-gradient(135deg, #7e22ce 0%, #581c87 60%, #3b0764 100%)',
+    textColor: '#ffffff',
+    rates: {
+      other: 0.25
+    },
+    builtInOffers: [
+      {
+        id: 'natwest-myrewards',
+        title: 'MyRewards Partner Cashback (1%+)',
+        merchant: 'Caffè Nero / Morrisons / Boots',
+        category: 'dining',
+        type: 'percent',
+        value: 1,
+        description: 'Earn 1%+ back at MyRewards partner retailers on debit spend.'
+      }
+    ]
+  },
+  {
+    id: 'hsbc-debit-uk',
+    name: 'HSBC UK Debit Card',
+    issuer: 'HSBC UK',
+    network: 'Visa',
+    region: 'UK',
+    currency: 'GBP',
+    pointName: 'Everyday Offers',
+    pointValueCents: 1.0,
+    annualFee: '£0',
+    theme: 'linear-gradient(135deg, #b91c1c 0%, #7f1d1d 60%, #450a0a 100%)',
+    textColor: '#ffffff',
+    rates: {
+      other: 0.2
+    },
+    builtInOffers: []
+  },
+  {
+    id: 'nationwide-debit-uk',
+    name: 'Nationwide FlexPlus / FlexAccount',
+    issuer: 'Nationwide UK',
+    network: 'Visa',
+    region: 'UK',
+    currency: 'GBP',
+    pointName: 'Account Perks',
+    pointValueCents: 1.0,
+    annualFee: '£0–£18/mo',
+    theme: 'linear-gradient(135deg, #1e3a8a 0%, #172554 60%, #991b1b 100%)',
+    textColor: '#ffffff',
+    rates: {
+      travel: 0.5,
+      other: 0.1
+    },
+    builtInOffers: [
+      {
+        id: 'nationwide-flexplus-ins',
+        title: 'Travel, Phone & Breakdown Cover',
+        merchant: 'FlexPlus Worldwide',
+        category: 'travel',
+        type: 'credit',
+        value: 25,
+        description: 'Worldwide family travel insurance, mobile phone cover & UK/EU breakdown.'
+      }
+    ]
+  },
+  {
+    id: 'first-direct-uk',
+    name: 'First Direct Debit Card',
+    issuer: 'First Direct UK',
+    network: 'Mastercard',
+    region: 'UK',
+    currency: 'GBP',
+    pointName: '0% FX Travel',
+    pointValueCents: 1.0,
+    annualFee: '£0',
+    theme: 'linear-gradient(135deg, #18181b 0%, #09090b 60%, #27272a 100%)',
+    textColor: '#ffffff',
+    rates: {
+      other: 0.1
+    },
+    builtInOffers: [
+      {
+        id: 'first-direct-0fx',
+        title: '0% Foreign Transaction Fees',
+        merchant: 'Abroad / Foreign Currency',
+        category: 'travel',
+        type: 'percent',
+        value: 2.99,
+        description: 'Fee-free debit card spending abroad at Mastercard rates.'
       }
     ]
   },
