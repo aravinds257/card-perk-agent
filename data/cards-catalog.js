@@ -331,24 +331,36 @@ export const CARD_CATALOG = [
     network: 'Mastercard',
     region: 'UK',
     currency: 'GBP',
-    pointName: '0% FX / 0% Purchase',
+    pointName: 'Cashback',
     pointValueCents: 1.0,
     annualFee: '£0',
     theme: 'linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 60%, #0f172a 100%)',
     textColor: '#ffffff',
     rates: {
-      travel: 0.5,
-      other: 0.25
+      groceries: 2,
+      dining: 2,
+      transit: 2,
+      gas: 2,
+      other: 0
     },
     builtInOffers: [
       {
+        id: 'chase-uk-credit-2pct',
+        title: '2% Cashback (up to £20/mo combined)',
+        merchant: 'UK Groceries, Dining, Transport & Fuel',
+        category: 'groceries',
+        type: 'percent',
+        value: 2,
+        description: '2% cashback on UK groceries, dining, transport & EV/fuel (shared £20/mo cap; requires £1,000+ saver balance & 15 payments/mo).'
+      },
+      {
         id: 'chase-uk-credit-0fx',
-        title: '0% Foreign Transaction Fees',
+        title: '0% FX Fees & 0% Intro Purchases',
         merchant: 'Abroad / Foreign Currency',
         category: 'travel',
         type: 'percent',
         value: 2.99,
-        description: 'Fee-free spending abroad at Mastercard exchange rates with 0% intro purchases.'
+        description: 'Fee-free spending abroad at Mastercard rates plus 0% intro purchase period.'
       }
     ]
   },
