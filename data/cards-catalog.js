@@ -271,6 +271,33 @@ export const CARD_CATALOG = [
     builtInOffers: []
   },
   {
+    id: 'barclaycard-platinum-uk',
+    name: 'Barclaycard Platinum Credit Card',
+    issuer: 'Barclaycard UK',
+    network: 'Visa',
+    region: 'UK',
+    currency: 'GBP',
+    pointName: '0% Purchase / BT',
+    pointValueCents: 1.0,
+    annualFee: '£0',
+    theme: 'linear-gradient(135deg, #cbd5e1 0%, #64748b 60%, #334155 100%)',
+    textColor: '#0f172a',
+    rates: {
+      other: 0.25
+    },
+    builtInOffers: [
+      {
+        id: 'barclaycard-plat-offers',
+        title: 'Barclaycard Entertainment & Perks',
+        merchant: 'Live Nation / Selected Partners',
+        category: 'entertainment',
+        type: 'percent',
+        value: 5,
+        description: 'Access to Barclaycard Entertainment presales and 0% intro purchase/BT offers.'
+      }
+    ]
+  },
+  {
     id: 'barclaycard-rewards-uk',
     name: 'Barclaycard Rewards',
     issuer: 'Barclaycard UK',

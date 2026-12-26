@@ -309,6 +309,7 @@ export function matchCatalogCards(text) {
     'amex-marriott-uk': ['marriott amex', 'marriott bonvoy'],
     'barclaycard-avios-plus-uk': ['barclaycard avios plus', 'avios plus'],
     'barclaycard-avios-free-uk': ['barclaycard avios', 'barclaycard avios free'],
+    'barclaycard-platinum-uk': ['barclaycard platinum', 'barclays platinum', 'barclaycard plat'],
     'barclaycard-rewards-uk': ['barclaycard rewards'],
     'chase-uk-debit': ['chase uk', 'chase debit', 'chase'],
     'hsbc-premier-uk': ['hsbc premier'],
