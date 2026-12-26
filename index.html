@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CardWise Agent — Smart Card &amp; Offer Advisor</title>
+  <meta name="description" content="Personal credit card &amp; offer advisor agent. Store your cards, track offers, and instantly find which card gives the best return for any purchase.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">💳</span>
+      <div>
+        <h1>CardWise Agent</h1>
+        <p class="subtitle">Personal Card &amp; Offer Advisor</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <div class="wallet-pill" id="walletSummaryPill" aria-live="polite">
+        0 Cards · 0 Offers
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" id="exportBtn" title="Export wallet &amp; offers as JSON">Export</button>
+      <label class="btn btn-ghost btn-sm import-label" title="Import wallet &amp; offers JSON">
+        Import
+        <input type="file" id="importInput" accept="application/json" hidden>
+      </label>
+      <button type="button" class="btn btn-ghost btn-sm" id="themeToggleBtn" aria-label="Toggle dark mode" title="Toggle theme">🌓</button>
+    </div>
+  </header>
+
+  <nav class="mobile-tabs" aria-label="Mobile view switcher">
+    <button type="button" class="mobile-tab active" data-panel="chat">🤖 Advisor</button>
+    <button type="button" class="mobile-tab" data-panel="wallet">💳 Cards &amp; Offers</button>
+  </nav>
+
+  <main class="app-layout">
+    <!-- Left Column: Conversational Agent -->
+    <section class="panel chat-panel active" id="chatPanel" aria-label="Card Advisor Agent">
+      <div class="panel-header">
+        <div>
+          <h2>Advisor Chat</h2>
+          <p class="panel-desc">Tell me what cards you own, add offers, or ask which card to use for any purchase.</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="clearChatBtn" title="Reset chat conversation">New Chat</button>
+      </div>
+
+      <div class="chat-messages" id="chatMessages" role="log" aria-live="polite"></div>
+
+      <div class="quick-prompts" id="quickPrompts" aria-label="Quick purchase examples">
+        <button type="button" class="chip" data-prompt="Buying $120 groceries at Whole Foods">🛒 $120 Whole Foods</button>
+        <button type="button" class="chip" data-prompt="Dinner at a restaurant for $85">🍽️ $85 Dinner</button>
+        <button type="button" class="chip" data-prompt="Booking a $650 flight">✈️ $650 Flight</button>
+        <button type="button" class="chip" data-prompt="Coffee at Starbucks for $7">☕ $7 Starbucks</button>
+        <button type="button" class="chip" data-prompt="Ordering $180 on Amazon">📦 $180 Amazon</button>
+      </div>
+
+      <form class="chat-input-bar" id="chatForm">
+        <label for="chatInput" class="sr-only">Ask the CardWise agent</label>
+        <input
+          type="text"
+          id="chatInput"
+          placeholder="e.g. 'I have Amex Gold' or 'Spending $120 at Whole Foods, which card?'"
+          autocomplete="off"
+          required
+        >
+        <button type="submit" class="btn btn-primary">Ask</button>
+      </form>
+    </section>
+
+    <!-- Right Column: Wallet & Offers -->
+    <section class="panel dashboard-panel" id="dashboardPanel" aria-label="My Cards and Offers">
+      <div class="dashboard-tabs" role="tablist">
+        <button type="button" class="dash-tab active" role="tab" aria-selected="true" data-tab="cards">
+          My Cards <span class="badge" id="cardsCountBadge">0</span>
+        </button>
+        <button type="button" class="dash-tab" role="tab" aria-selected="false" data-tab="offers">
+          My Offers <span class="badge" id="offersCountBadge">0</span>
+        </button>
+      </div>
+
+      <!-- Cards Tab -->
+      <div class="tab-content active" id="cardsTab" role="tabpanel">
+        <div class="toolbar">
+          <p class="toolbar-note">Your cards are saved locally in your browser.</p>
+          <button type="button" class="btn btn-primary btn-sm" id="openAddCardBtn">+ Add Card</button>
+        </div>
+        <div class="cards-grid" id="cardsGrid"></div>
+      </div>
+
+      <!-- Offers Tab -->
+      <div class="tab-content" id="offersTab" role="tabpanel" hidden>
+        <div class="toolbar">
+          <div class="filter-pills" id="offerFilterPills">
+            <button type="button" class="chip active" data-filter="all">All</button>
+            <button type="button" class="chip" data-filter="active">Active</button>
+            <button type="button" class="chip" data-filter="custom">Custom</button>
+            <button type="button" class="chip" data-filter="builtin">Card Perks</button>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="openAddOfferBtn">+ Add Offer</button>
+        </div>
+        <div class="offers-list" id="offersList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add Card Modal -->
+  <dialog id="addCardDialog" class="modal" aria-labelledby="addCardTitle">
+    <div class="modal-header">
+      <h3 id="addCardTitle">Add Card to Wallet</h3>
+      <button type="button" class="btn btn-ghost btn-sm close-dialog" data-close="addCardDialog" aria-label="Close">✕</button>
+    </div>
+
+    <div class="modal-tabs">
+      <button type="button" class="modal-tab active" data-modal-tab="catalog">Popular Cards</button>
+      <button type="button" class="modal-tab" data-modal-tab="custom">Custom Card</button>
+    </div>
+
+    <div class="modal-body">
+      <div id="catalogPane" class="modal-pane active">
+        <div class="search-row">
+          <input type="search" id="catalogSearch" placeholder="Search cards (e.g. Amex, Chase, UK, HDFC)...">
+        </div>
+        <div class="catalog-list" id="catalogList"></div>
+      </div>
+
+      <form id="customCardForm" class="modal-pane" hidden>
+        <div class="form-grid">
+          <label>
+            Card Name *
+            <input type="text" id="customCardName" placeholder="e.g. BofA Customized Cash" required>
+          </label>
+          <label>
+            Issuer *
+            <input type="text" id="customCardIssuer" placeholder="e.g. Bank of America" required>
+          </label>
+          <label>
+            Network
+            <select id="customCardNetwork">
+              <option value="Visa">Visa</option>
+              <option value="Mastercard">Mastercard</option>
+              <option value="Amex">Amex</option>
+              <option value="Discover">Discover</option>
+            </select>
+          </label>
+          <label>
+            Currency
+            <select id="customCardCurrency">
+              <option value="USD">USD ($)</option>
+              <option value="GBP">GBP (£)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="INR">INR (₹)</option>
+            </select>
+          </label>
+          <label>
+            Base Rate (Everything Else)
+            <input type="number" id="customRateOther" step="0.1" min="0" value="1.5" required>
+          </label>
+          <label>
+            Point Value (cents/pence per pt)
+            <input type="number" id="customPointValue" step="0.1" min="0.1" value="1.0" required>
+          </label>
+          <label>
+            Dining Rate
+            <input type="number" id="customRateDining" step="0.1" min="0" placeholder="e.g. 3">
+          </label>
+          <label>
+            Groceries Rate
+            <input type="number" id="customRateGroceries" step="0.1" min="0" placeholder="e.g. 3">
+          </label>
+          <label>
+            Flights / Travel Rate
+            <input type="number" id="customRateTravel" step="0.1" min="0" placeholder="e.g. 2">
+          </label>
+          <label>
+            Online Shopping Rate
+            <input type="number" id="customRateOnline" step="0.1" min="0" placeholder="e.g. 3">
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary">Save Custom Card</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Add Offer Modal -->
+  <dialog id="addOfferDialog" class="modal" aria-labelledby="addOfferTitle">
+    <div class="modal-header">
+      <h3 id="addOfferTitle">Add Card Offer / Perk</h3>
+      <button type="button" class="btn btn-ghost btn-sm close-dialog" data-close="addOfferDialog" aria-label="Close">✕</button>
+    </div>
+
+    <form id="addOfferForm" class="modal-body">
+      <div class="form-grid">
+        <label class="full-span">
+          Which Card? *
+          <select id="offerCardSelect" required></select>
+        </label>
+        <label>
+          Merchant / Partner *
+          <input type="text" id="offerMerchant" placeholder="e.g. Starbucks, Whole Foods, Delta" required>
+        </label>
+        <label>
+          Category
+          <select id="offerCategory"></select>
+        </label>
+        <label>
+          Offer Type
+          <select id="offerType">
+            <option value="percent">% Cash Back / Discount</option>
+            <option value="credit">Flat Statement Credit ($/£/₹)</option>
+          </select>
+        </label>
+        <label>
+          Value (% or flat amount) *
+          <input type="number" id="offerValue" step="0.5" min="0.5" placeholder="e.g. 10" required>
+        </label>
+        <label>
+          Minimum Spend (optional)
+          <input type="number" id="offerMinSpend" step="1" min="0" placeholder="e.g. 50">
+        </label>
+        <label>
+          Max Cashback Cap (optional)
+          <input type="number" id="offerMaxBack" step="1" min="0" placeholder="e.g. 25">
+        </label>
+        <label class="full-span">
+          Notes / Expiry (optional)
+          <input type="text" id="offerNotes" placeholder="e.g. Expires Dec 31 — Amex Offer">
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">Add Offer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
