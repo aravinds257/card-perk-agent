@@ -738,6 +738,51 @@ export const CARD_CATALOG = [
     ]
   },
   {
+    id: 'lloyds-premier-uk',
+    name: 'Lloyds Premier Debit Card',
+    issuer: 'Lloyds Bank UK',
+    network: 'Visa',
+    region: 'UK',
+    currency: 'GBP',
+    pointName: 'Cashback & Perks',
+    pointValueCents: 1.0,
+    annualFee: '£0 (£15/mo waived w/ £5k/mo or £100k)',
+    theme: 'linear-gradient(135deg, #064e3b 0%, #022c22 60%, #000000 100%)',
+    textColor: '#ffffff',
+    rates: {
+      other: 1
+    },
+    builtInOffers: [
+      {
+        id: 'lloyds-premier-1pct',
+        title: '1% Debit Card Cashback (up to £10/mo)',
+        merchant: 'Eligible Debit Spend',
+        category: 'other',
+        type: 'percent',
+        value: 1,
+        description: 'Earn 1% cashback on eligible Premier Debit Card spending, up to £10/month.'
+      },
+      {
+        id: 'lloyds-premier-lifestyle',
+        title: 'Annual Lifestyle Benefit (Disney+ / Cinema)',
+        merchant: 'Disney+ / Cinema / Dining',
+        category: 'streaming',
+        type: 'credit',
+        value: 10,
+        description: 'Choose 12 months of Disney+, cinema tickets, magazine, or coffee/dining club.'
+      },
+      {
+        id: 'lloyds-premier-bupa',
+        title: 'Bupa Family GP & Wellbeing + 0% FX',
+        merchant: 'Bupa / Abroad',
+        category: 'travel',
+        type: 'percent',
+        value: 2.99,
+        description: '24/7 Bupa Family GP, 0.2% mortgage discount, and fee-free spending abroad.'
+      }
+    ]
+  },
+  {
     id: 'lloyds-debit-uk',
     name: 'Lloyds Bank Debit (Everyday Offers)',
     issuer: 'Lloyds Bank UK',

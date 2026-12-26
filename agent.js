@@ -329,6 +329,7 @@ export function matchCatalogCards(text, country = 'UK') {
     'monzo-uk': ['monzo', 'monzo perks', 'monzo max', 'monzo debit'],
     'santander-edge-debit-uk': ['santander edge debit', 'santander debit'],
     'barclays-blue-uk': ['barclays blue', 'barclays debit', 'barclays blue rewards'],
+    'lloyds-premier-uk': ['lloyds premier', 'llyods premier'],
     'lloyds-debit-uk': ['lloyds debit', 'lloyds everyday', 'club lloyds'],
     'halifax-reward-uk': ['halifax reward', 'halifax debit', 'halifax cashback extras'],
     'natwest-debit-uk': ['natwest debit', 'rbs debit', 'natwest myrewards', 'rbs myrewards'],
