@@ -22,7 +22,7 @@ function defaultState() {
       {
         id: 'welcome-1',
         role: 'agent',
-        text: "Hi! I'm your CardWise Advisor. Which credit or debit cards do you own? Tell me below (for example: \"I have Amex Gold, Chase Sapphire Preferred, and Citi Double Cash\"), or tap a few popular cards to add them right away.",
+        text: "Hi! I'm your CardWise Advisor (UK). Which credit or debit cards do you own? Tell me below (for example: \"I have Amex Gold, BA Amex Premium Plus, and Chase UK\"), or tap a few popular UK cards to add them right away.",
         showOnboardingPicks: true,
         timestamp: Date.now()
       }
@@ -181,7 +181,7 @@ function renderCards() {
     const cardOfferCount = getAllCardOffers(card, state.offers).filter((o) => o.active).length;
     const footer = el('div', 'wallet-card-footer');
     footer.append(
-      el('span', '', `${cardOfferCount} active offer${cardOfferCount === 1 ? '' : 's'} · ${card.pointValueCents}¢/pt`)
+      el('span', '', `${cardOfferCount} active offer${cardOfferCount === 1 ? '' : 's'} · ${card.pointValueCents}p/pt`)
     );
 
     const actions = el('div', 'wallet-card-actions');
@@ -287,12 +287,12 @@ function renderChat() {
     if (msg.showOnboardingPicks) {
       const picks = el('div', 'onboarding-picks');
       const quickCards = [
-        'amex-gold-us',
-        'chase-sapphire-preferred',
-        'citi-double-cash',
-        'amazon-prime-visa',
-        'apple-card',
-        'amex-plat-us'
+        'amex-gold-uk',
+        'ba-amex-pp-uk',
+        'chase-uk-debit',
+        'barclaycard-avios-plus-uk',
+        'hsbc-premier-uk',
+        'amex-plat-uk'
       ];
       for (const id of quickCards) {
         const card = CARD_CATALOG.find((c) => c.id === id);
@@ -444,7 +444,7 @@ function deleteCustomOffer(offerId) {
 }
 
 function loadSampleWallet() {
-  const sampleIds = ['amex-gold-us', 'chase-sapphire-preferred', 'citi-double-cash'];
+  const sampleIds = ['amex-gold-uk', 'ba-amex-pp-uk', 'chase-uk-debit'];
   let added = 0;
   for (const id of sampleIds) {
     const card = CARD_CATALOG.find((c) => c.id === id);
@@ -453,23 +453,23 @@ function loadSampleWallet() {
       added += 1;
     }
   }
-  if (!state.offers.some((o) => o.id === 'sample-starbucks')) {
+  if (!state.offers.some((o) => o.id === 'sample-pret')) {
     state.offers.push({
-      id: 'sample-starbucks',
-      cardId: 'amex-gold-us',
-      title: '10% back at Starbucks',
-      merchant: 'Starbucks',
+      id: 'sample-pret',
+      cardId: 'amex-gold-uk',
+      title: '10% back at Pret A Manger',
+      merchant: 'Pret',
       category: 'dining',
       type: 'percent',
       value: 10,
-      description: 'Sample Amex Offer: 10% back at Starbucks.',
+      description: 'Sample Amex Offer: 10% back at Pret A Manger.',
       active: true
     });
   }
   saveState();
   pushAgentMessage(
     added > 0
-      ? 'Loaded a sample wallet with Amex Gold, Chase Sapphire Preferred, Citi Double Cash, and a 10% Starbucks offer! Try asking: "Buying $120 groceries at Whole Foods" or "Coffee at Starbucks for $7".'
+      ? 'Loaded a UK sample wallet with Amex Preferred Rewards Gold, BA Amex Premium Plus, Chase UK Debit, and a 10% Pret offer! Try asking: "Buying £85 groceries at Waitrose" or "Booking a £450 British Airways flight".'
       : 'Your sample wallet is already loaded! Ask me which card to use for any purchase.'
   );
   renderAll();
@@ -773,7 +773,7 @@ addOfferForm.addEventListener('submit', (e) => {
   const notes = document.getElementById('offerNotes').value.trim();
 
   const card = state.cards.find((c) => c.id === cardId);
-  const sym = card?.currency === 'GBP' ? '£' : card?.currency === 'EUR' ? '€' : card?.currency === 'INR' ? '₹' : '$';
+  const sym = card?.currency === 'USD' ? '$' : card?.currency === 'EUR' ? '€' : card?.currency === 'INR' ? '₹' : '£';
   const title = type === 'percent'
     ? `${value}% back at ${merchant}`
     : `${sym}${value} credit at ${merchant}`;

@@ -49,11 +49,11 @@
       <div class="chat-messages" id="chatMessages" role="log" aria-live="polite"></div>
 
       <div class="quick-prompts" id="quickPrompts" aria-label="Quick purchase examples">
-        <button type="button" class="chip" data-prompt="Buying $120 groceries at Whole Foods">🛒 $120 Whole Foods</button>
-        <button type="button" class="chip" data-prompt="Dinner at a restaurant for $85">🍽️ $85 Dinner</button>
-        <button type="button" class="chip" data-prompt="Booking a $650 flight">✈️ $650 Flight</button>
-        <button type="button" class="chip" data-prompt="Coffee at Starbucks for $7">☕ $7 Starbucks</button>
-        <button type="button" class="chip" data-prompt="Ordering $180 on Amazon">📦 $180 Amazon</button>
+        <button type="button" class="chip" data-prompt="Buying £85 groceries at Waitrose">🛒 £85 Waitrose</button>
+        <button type="button" class="chip" data-prompt="Dinner at a restaurant for £60">🍽️ £60 Dinner</button>
+        <button type="button" class="chip" data-prompt="Booking a £450 British Airways flight">✈️ £450 BA Flight</button>
+        <button type="button" class="chip" data-prompt="Ordering £25 on Deliveroo">🛵 £25 Deliveroo</button>
+        <button type="button" class="chip" data-prompt="Ordering £120 on Amazon">📦 £120 Amazon</button>
       </div>
 
       <form class="chat-input-bar" id="chatForm">
@@ -61,7 +61,7 @@
         <input
           type="text"
           id="chatInput"
-          placeholder="e.g. 'I have Amex Gold' or 'Spending $120 at Whole Foods, which card?'"
+          placeholder="e.g. 'I have Amex Gold and Chase UK' or 'Spending £85 at Waitrose, which card?'"
           autocomplete="off"
           required
         >
@@ -147,8 +147,8 @@
           <label>
             Currency
             <select id="customCardCurrency">
-              <option value="USD">USD ($)</option>
               <option value="GBP">GBP (£)</option>
+              <option value="USD">USD ($)</option>
               <option value="EUR">EUR (€)</option>
               <option value="INR">INR (₹)</option>
             </select>

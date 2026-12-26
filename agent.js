@@ -3,51 +3,54 @@ import { CARD_CATALOG, CATEGORIES, CURRENCIES } from './data/cards-catalog.js';
 const CATEGORY_KEYWORDS = {
   dining: [
     'dining', 'restaurant', 'restaurants', 'food', 'eat', 'eating', 'dinner', 'lunch',
-    'breakfast', 'brunch', 'cafe', 'coffee', 'starbucks', 'chipotle', 'mcdonald',
-    'sweetgreen', 'panera', 'doordash', 'ubereats', 'uber eats', 'grubhub', 'deliveroo',
-    'bar', 'pub', 'bistro', 'pizza', 'sushi', 'takeout', 'takeaway', 'bakery'
+    'breakfast', 'brunch', 'cafe', 'coffee', 'starbucks', 'pret', 'costa', 'nero',
+    'caffe nero', 'greggs', 'nando', 'nandos', 'wagamama', 'dishoom', 'deliveroo',
+    'just eat', 'ubereats', 'uber eats', 'chipotle', 'mcdonald', 'bar', 'pub',
+    'bistro', 'pizza', 'sushi', 'takeout', 'takeaway', 'bakery'
   ],
   groceries: [
-    'grocery', 'groceries', 'supermarket', 'supermarkets', 'whole foods', 'trader joe',
-    'kroger', 'safeway', 'wegmans', 'aldi', 'publix', 'sprouts', 'tesco', 'sainsbury',
-    'waitrose', 'marks & spencer', 'm&s', 'ocado', 'heb', 'costco', 'fresh'
+    'grocery', 'groceries', 'supermarket', 'supermarkets', 'tesco', 'sainsbury',
+    'sainsburys', 'waitrose', 'asda', 'morrisons', 'aldi', 'lidl', 'ocado',
+    'marks & spencer', 'm&s', 'co-op', 'iceland', 'whole foods', 'trader joe', 'fresh'
   ],
   flights: [
-    'flight', 'flights', 'airline', 'airlines', 'airfare', 'plane', 'ticket', 'delta',
-    'united', 'american airlines', 'southwest', 'jetblue', 'british airways', 'ba',
-    'virgin atlantic', 'ryanair', 'easyjet', 'lufthansa', 'emirates', 'air india', 'indigo'
+    'flight', 'flights', 'airline', 'airlines', 'airfare', 'plane', 'ticket',
+    'british airways', 'ba', 'virgin atlantic', 'easyjet', 'ryanair', 'jet2',
+    'lufthansa', 'emirates', 'qatar', 'delta', 'united', 'american airlines'
   ],
   hotels: [
     'hotel', 'hotels', 'lodging', 'resort', 'motel', 'marriott', 'hilton', 'hyatt',
-    'ihg', 'airbnb', 'vrbo', 'stay', 'accommodation', 'booking.com', 'expedia'
+    'ihg', 'premier inn', 'travelodge', 'airbnb', 'vrbo', 'stay', 'accommodation',
+    'booking.com', 'expedia'
   ],
   travel: [
-    'travel', 'vacation', 'trip', 'rental car', 'hertz', 'avis', 'enterprise', 'cruise',
-    'tour', 'baggage', 'airport'
+    'travel', 'holiday', 'vacation', 'trip', 'rental car', 'hertz', 'avis',
+    'enterprise', 'cruise', 'tour', 'baggage', 'airport', 'abroad', 'foreign'
   ],
   transit: [
-    'transit', 'uber', 'lyft', 'taxi', 'cab', 'subway', 'metro', 'train', 'rail',
-    'tfl', 'oyster', 'amtrak', 'bus', 'ferry', 'parking', 'toll', 'commute', 'bolt'
+    'transit', 'uber', 'bolt', 'lyft', 'taxi', 'cab', 'tube', 'underground',
+    'metro', 'train', 'rail', 'tfl', 'oyster', 'trainline', 'national rail',
+    'bus', 'ferry', 'parking', 'congestion', 'commute'
   ],
   gas: [
-    'gas', 'fuel', 'petrol', 'diesel', 'shell', 'chevron', 'exxon', 'mobil', 'bp',
-    'texaco', 'ev charging', 'supercharger', 'chargepoint'
+    'gas', 'fuel', 'petrol', 'diesel', 'shell', 'bp', 'esso', 'texaco',
+    'ev charging', 'supercharger', 'gridserve', 'pod point'
   ],
   streaming: [
-    'streaming', 'netflix', 'spotify', 'hulu', 'disney', 'disney+', 'max', 'hbo',
-    'apple music', 'youtube', 'peacock', 'paramount', 'audible', 'subscription'
+    'streaming', 'netflix', 'spotify', 'disney', 'disney+', 'now tv', 'sky',
+    'apple music', 'youtube', 'amazon prime', 'audible', 'subscription'
   ],
   online_shopping: [
-    'amazon', 'online', 'ebay', 'etsy', 'shopify', 'apple.com', 'best buy', 'laptop',
-    'electronics', 'walmart.com', 'target.com', 'flipkart', 'myntra', 'asos'
+    'amazon', 'online', 'ebay', 'etsy', 'shopify', 'apple.com', 'john lewis',
+    'argos', 'currys', 'asos', 'harvey nichols', 'selfridges', 'laptop', 'electronics'
   ],
   drugstore: [
-    'drugstore', 'pharmacy', 'cvs', 'walgreens', 'rite aid', 'boots', 'superdrug',
-    'medicine', 'prescription', 'pharmeasy', 'apollo'
+    'drugstore', 'pharmacy', 'chemist', 'boots', 'superdrug', 'lloydspharmacy',
+    'medicine', 'prescription'
   ],
   entertainment: [
-    'entertainment', 'movie', 'movies', 'cinema', 'concert', 'theater', 'theatre',
-    'ticketmaster', 'live nation', 'museum', 'amusement', 'theme park', 'bowling', 'show'
+    'entertainment', 'movie', 'movies', 'cinema', 'odeon', 'vue', 'cineworld',
+    'concert', 'theater', 'theatre', 'ticketmaster', 'live nation', 'museum', 'show'
   ],
   apple_pay: [
     'apple pay', 'applepay', 'tap to pay', 'contactless'
@@ -55,16 +58,17 @@ const CATEGORY_KEYWORDS = {
 };
 
 const KNOWN_MERCHANTS = [
-  'whole foods', 'trader joes', 'trader joe\'s', 'amazon', 'starbucks', 'uber eats',
-  'uber', 'lyft', 'delta', 'united', 'american airlines', 'british airways', 'southwest',
-  'marriott', 'hilton', 'hyatt', 'airbnb', 'netflix', 'spotify', 'disney+', 'hulu',
-  'cvs', 'walgreens', 'boots', 'shell', 'chevron', 'exxon', 'bp', 'apple', 'nike',
-  'target', 'walmart', 'costco', 'chipotle', 'doordash', 'grubhub', 'deliveroo',
-  'tesco', 'sainsburys', 'sainsbury\'s', 'waitrose', 'ticketmaster'
+  'waitrose', 'tesco', 'sainsbury\'s', 'sainsburys', 'asda', 'morrisons', 'ocado',
+  'marks & spencer', 'm&s', 'deliveroo', 'just eat', 'pret', 'costa', 'caffe nero',
+  'greggs', 'nandos', 'wagamama', 'british airways', 'virgin atlantic', 'easyjet',
+  'ryanair', 'tfl', 'trainline', 'uber', 'bolt', 'john lewis', 'argos', 'currys',
+  'harvey nichols', 'boots', 'superdrug', 'amazon', 'starbucks', 'netflix', 'spotify',
+  'disney+', 'shell', 'bp', 'esso', 'apple', 'whole foods', 'marriott', 'hilton',
+  'airbnb', 'ticketmaster'
 ];
 
-export function formatCurrency(amount, currencyCode = 'USD') {
-  const info = CURRENCIES[currencyCode] || CURRENCIES.USD;
+export function formatCurrency(amount, currencyCode = 'GBP') {
+  const info = CURRENCIES[currencyCode] || CURRENCIES.GBP;
   const abs = Math.abs(amount);
   const formatted = abs >= 100
     ? abs.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
@@ -275,7 +279,7 @@ export function evaluatePurchase(query, wallet) {
       totalValue,
       effectiveReturnPct,
       appliedOffers,
-      currency: card.currency || parsed.currency || 'USD'
+      currency: card.currency || parsed.currency || 'GBP'
     };
   });
 
@@ -294,20 +298,19 @@ export function matchCatalogCards(text) {
   const matches = [];
 
   const aliases = {
-    'amex-gold-us': ['amex gold', 'american express gold', 'gold card'],
-    'amex-plat-us': ['amex plat', 'amex platinum', 'american express platinum', 'platinum card'],
-    'chase-sapphire-preferred': ['sapphire preferred', 'csp', 'chase sapphire preferred'],
-    'chase-sapphire-reserve': ['sapphire reserve', 'csr', 'chase sapphire reserve'],
-    'chase-freedom-unlimited': ['freedom unlimited', 'cfu', 'chase freedom'],
-    'capital-one-savor': ['savor', 'capital one savor'],
-    'capital-one-venture-x': ['venture x', 'capital one venture x'],
-    'citi-double-cash': ['double cash', 'citi double cash'],
-    'amazon-prime-visa': ['amazon prime', 'amazon visa', 'prime visa'],
-    'apple-card': ['apple card'],
-    'bilt-mastercard': ['bilt', 'bilt mastercard'],
-    'amex-gold-uk': ['amex gold uk', 'preferred rewards gold'],
-    'ba-amex-pp-uk': ['ba amex', 'british airways amex', 'ba premium'],
-    'chase-uk-debit': ['chase uk'],
+    'amex-gold-uk': ['amex gold', 'preferred rewards gold', 'american express gold', 'gold card'],
+    'amex-plat-uk': ['amex plat', 'amex platinum', 'american express platinum', 'platinum card'],
+    'ba-amex-pp-uk': ['ba amex', 'british airways amex', 'ba premium plus', 'ba premium'],
+    'ba-amex-free-uk': ['ba free', 'british airways free', 'blue ba amex'],
+    'amex-plat-cashback-uk': ['amex cashback', 'platinum cashback', 'cashback everyday'],
+    'barclaycard-avios-plus-uk': ['barclaycard avios', 'avios plus'],
+    'barclaycard-rewards-uk': ['barclaycard rewards'],
+    'chase-uk-debit': ['chase uk', 'chase debit', 'chase'],
+    'hsbc-premier-uk': ['hsbc premier', 'hsbc'],
+    'virgin-reward-plus-uk': ['virgin atlantic', 'virgin reward'],
+    'monzo-uk': ['monzo', 'monzo perks', 'monzo max'],
+    'amex-gold-us': ['amex gold us'],
+    'chase-sapphire-preferred': ['sapphire preferred', 'csp'],
     'hdfc-infinia': ['infinia', 'hdfc infinia']
   };
 
@@ -317,8 +320,8 @@ export function matchCatalogCards(text) {
       lower.includes(card.name.toLowerCase()) ||
       cardAliases.some((alias) => lower.includes(alias))
     ) {
-      // Avoid matching both US and UK Amex Gold unless UK is specified
-      if (card.id === 'amex-gold-uk' && !lower.includes('uk') && !lower.includes('preferred rewards')) {
+      // Avoid matching US cards unless explicitly requested
+      if (card.region === 'US' && !lower.includes('us') && !lower.includes('sapphire')) {
         continue;
       }
       matches.push(card);
