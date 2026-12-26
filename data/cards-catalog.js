@@ -36,7 +36,7 @@ export const CARD_CATALOG = [
     currency: 'GBP',
     pointName: 'Membership Rewards',
     pointValueCents: 1.0,
-    annualFee: '£195',
+    annualFee: '£0 yr 1, then £195',
     theme: 'linear-gradient(135deg, #d4af37 0%, #a17a1a 60%, #6b4e09 100%)',
     textColor: '#ffffff',
     rates: {
@@ -409,18 +409,26 @@ export const CARD_CATALOG = [
     network: 'Mastercard',
     region: 'UK',
     currency: 'GBP',
-    pointName: 'Premier Points',
-    pointValueCents: 1.0,
+    pointName: 'Airline Miles (via HSBC)',
+    pointValueCents: 1.2,
     annualFee: '£290',
     theme: 'linear-gradient(135deg, #18181b 0%, #27272a 60%, #09090b 100%)',
     textColor: '#ffffff',
     rates: {
-      travel: 3,
-      flights: 3,
-      hotels: 3,
+      travel: 2,
       other: 1.5
     },
-    builtInOffers: []
+    builtInOffers: [
+      {
+        id: 'hsbc-we-lounge',
+        title: 'Unlimited Priority Pass & Fast Track',
+        merchant: 'Airport Lounges',
+        category: 'flights',
+        type: 'credit',
+        value: 25,
+        description: 'Unlimited Priority Pass lounge access & airport fast-track worldwide.'
+      }
+    ]
   },
   {
     id: 'virgin-reward-plus-uk',
@@ -634,16 +642,26 @@ export const CARD_CATALOG = [
     region: 'UK',
     currency: 'GBP',
     pointName: 'Yonder Points',
-    pointValueCents: 1.0,
-    annualFee: '£0–£15/mo',
+    pointValueCents: 0.5,
+    annualFee: '£0 or £15/mo',
     theme: 'linear-gradient(135deg, #ec4899 0%, #be185d 60%, #831843 100%)',
     textColor: '#ffffff',
     rates: {
       dining: 5,
       entertainment: 5,
-      other: 1
+      other: 5
     },
-    builtInOffers: []
+    builtInOffers: [
+      {
+        id: 'yonder-0fx',
+        title: '0% FX Fees + Travel Insurance (Full)',
+        merchant: 'Abroad / Foreign Currency',
+        category: 'travel',
+        type: 'percent',
+        value: 2.99,
+        description: '0% foreign exchange fees worldwide and worldwide family travel insurance on Full tier.'
+      }
+    ]
   },
   {
     id: 'monzo-uk',
@@ -652,23 +670,23 @@ export const CARD_CATALOG = [
     network: 'Mastercard',
     region: 'UK',
     currency: 'GBP',
-    pointName: 'Cashback / Perks',
+    pointName: 'Perks & Billsback',
     pointValueCents: 1.0,
-    annualFee: '£7–£17/mo',
+    annualFee: '£9–£19/mo',
     theme: 'linear-gradient(135deg, #f97316 0%, #ea580c 60%, #9a3412 100%)',
     textColor: '#ffffff',
     rates: {
-      other: 0.5
+      other: 0
     },
     builtInOffers: [
       {
         id: 'monzo-greggs',
-        title: 'Weekly Greggs Treat',
-        merchant: 'Greggs',
+        title: 'Weekly Greggs + Uber One + YouTube Lite',
+        merchant: 'Greggs / Uber',
         category: 'dining',
         type: 'credit',
         value: 3,
-        description: 'Weekly hot drink or sausage roll perk on Monzo Perks/Max.'
+        description: 'Weekly Greggs treat, Uber One, and YouTube Premium Lite on Monzo Perks (£9/mo) / Max (£19/mo).'
       },
       {
         id: 'monzo-vue',
@@ -677,7 +695,7 @@ export const CARD_CATALOG = [
         category: 'entertainment',
         type: 'credit',
         value: 8,
-        description: '1 free Vue cinema ticket every month with Monzo Perks/Max.'
+        description: '1 free Vue cinema ticket every month + 10% off snacks.'
       },
       {
         id: 'monzo-railcard',
@@ -706,17 +724,26 @@ export const CARD_CATALOG = [
       groceries: 1,
       gas: 1,
       transit: 1,
-      other: 0.2
+      other: 0
     },
     builtInOffers: [
       {
         id: 'santander-edge-1pct',
-        title: '1% Cashback on Groceries & Travel',
-        merchant: 'Supermarkets / Fuel / Trains',
+        title: '1% Cashback on Groceries & Transport',
+        merchant: 'Supermarkets / Trains / Buses',
         category: 'groceries',
         type: 'percent',
         value: 1,
-        description: '1% cashback (up to £10/month) on supermarket, fuel, and train/bus spend.'
+        description: '1% cashback (up to £10/mo) on grocery & transport debit spend + 1% on household bills (up to £10/mo).'
+      },
+      {
+        id: 'santander-edge-0fx',
+        title: '0% Foreign Transaction Fees',
+        merchant: 'Abroad / Foreign Currency',
+        category: 'travel',
+        type: 'percent',
+        value: 2.99,
+        description: 'Fee-free debit card spending abroad.'
       }
     ]
   },
