@@ -315,6 +315,7 @@ export function matchCatalogCards(text, country = 'UK') {
     'chase-uk-debit': ['chase uk debit', 'chase debit', 'chase uk'],
     'hsbc-premier-uk': ['hsbc premier'],
     'hsbc-premier-world-elite-uk': ['hsbc premier world elite', 'hsbc world elite'],
+    'virgin-money-credit-uk': ['virgin money credit card', 'virgin money credit', 'virgin money', 'virign money'],
     'virgin-reward-plus-uk': ['virgin atlantic reward+', 'virgin reward+', 'virgin reward plus'],
     'virgin-reward-free-uk': ['virgin atlantic reward', 'virgin reward'],
     'santander-edge-uk': ['santander edge credit', 'santander edge'],

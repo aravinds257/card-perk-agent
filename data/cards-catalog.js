@@ -431,6 +431,33 @@ export const CARD_CATALOG = [
     ]
   },
   {
+    id: 'virgin-money-credit-uk',
+    name: 'Virgin Money Credit Card (Everyday / 0% BT)',
+    issuer: 'Virgin Money UK',
+    network: 'Mastercard',
+    region: 'UK',
+    currency: 'GBP',
+    pointName: 'Virgin Money Cashback',
+    pointValueCents: 1.0,
+    annualFee: '£0',
+    theme: 'linear-gradient(135deg, #cc0000 0%, #8b0000 60%, #450000 100%)',
+    textColor: '#ffffff',
+    rates: {
+      other: 0.25
+    },
+    builtInOffers: [
+      {
+        id: 'virgin-money-cashback-offers',
+        title: 'Virgin Money Cashback Offers',
+        merchant: 'Selected UK Retailers',
+        category: 'online_shopping',
+        type: 'percent',
+        value: 5,
+        description: 'Activate retailer cashback offers in the Virgin Money Credit Card app + 0% FX on Travel tier.'
+      }
+    ]
+  },
+  {
     id: 'virgin-reward-plus-uk',
     name: 'Virgin Atlantic Reward+',
     issuer: 'Virgin Money UK',
