@@ -3,7 +3,9 @@ import {
   evaluatePurchase,
   formatCurrency,
   getAllCardOffers,
+  getCardOptimizationHint,
   getCategoryLabel,
+  getWalletGapRecommendations,
   matchCatalogCards,
   tryParseOfferCommand
 } from './agent.js';
@@ -161,6 +163,30 @@ function renderCards() {
     return;
   }
 
+  // Wallet-wide "Boost Your Cashback" recommendations
+  const gapRecs = getWalletGapRecommendations(state.cards, selectedCountry);
+  if (gapRecs.length > 0) {
+    const banner = el('div', 'wallet-boost-banner');
+    banner.style.gridColumn = '1 / -1';
+    banner.append(el('div', 'wallet-boost-title', '💡 Boost Your Cashback — Suggested Additions'));
+    for (const rec of gapRecs) {
+      const row = el('div', 'wallet-boost-row');
+      row.append(
+        el(
+          'span',
+          '',
+          `Add ${rec.card.name} to lift ${rec.categoryLabel} from ${rec.currentPct.toFixed(1)}% → ${rec.newPct.toFixed(1)}%`
+        )
+      );
+      const addBtn = el('button', 'btn btn-primary btn-sm', `+ Add ${rec.card.name}`);
+      addBtn.type = 'button';
+      addBtn.addEventListener('click', () => addCatalogCard(rec.card, false));
+      row.append(addBtn);
+      banner.append(row);
+    }
+    cardsGridEl.append(banner);
+  }
+
   for (const card of state.cards) {
     const cardEl = el('article', 'wallet-card');
     cardEl.style.background = card.theme || 'linear-gradient(135deg, #1e293b, #0f172a)';
@@ -181,6 +207,18 @@ function renderCards() {
       ratesBox.append(el('span', 'rate-pill', `${mult}x ${catLabel}`));
     }
 
+    const optHint = getCardOptimizationHint(card, state.cards, selectedCountry);
+    let hintNode = null;
+    if (optHint) {
+      hintNode = el('div', 'card-opt-hint');
+      hintNode.append(el('span', '', `💡 ${optHint.card.name}: ${optHint.reason}`));
+      const replaceBtn = el('button', 'card-action-btn', 'Replace');
+      replaceBtn.type = 'button';
+      replaceBtn.title = `Replace ${card.name} with ${optHint.card.name}`;
+      replaceBtn.addEventListener('click', () => replaceCard(card.id, optHint.card));
+      hintNode.append(replaceBtn);
+    }
+
     const cardOfferCount = getAllCardOffers(card, state.offers).filter((o) => o.active).length;
     const footer = el('div', 'wallet-card-footer');
     footer.append(
@@ -199,7 +237,9 @@ function renderCards() {
     actions.append(addOfferBtn, removeBtn);
     footer.append(actions);
 
-    cardEl.append(top, ratesBox, footer);
+    cardEl.append(top, ratesBox);
+    if (hintNode) cardEl.append(hintNode);
+    cardEl.append(footer);
     cardsGridEl.append(cardEl);
   }
 }
@@ -396,6 +436,23 @@ function buildRecommendationNode(rec) {
     container.append(others);
   }
 
+  if (rec.catalogUpgradeTip) {
+    const tip = rec.catalogUpgradeTip;
+    const tipBox = el('div', 'rec-upgrade-tip');
+    tipBox.append(
+      el(
+        'span',
+        '',
+        `💡 Boost: Adding ${tip.card.name} would earn ${formatCurrency(tip.totalValue, best.currency)} (${tip.effectiveReturnPct.toFixed(1)}%) — +${formatCurrency(tip.extraValue, best.currency)} more`
+      )
+    );
+    const addBtn = el('button', 'btn btn-primary btn-sm', '+ Add Card');
+    addBtn.type = 'button';
+    addBtn.addEventListener('click', () => addCatalogCard(tip.card, false));
+    tipBox.append(addBtn);
+    container.append(tipBox);
+  }
+
   return container;
 }
 
@@ -422,6 +479,16 @@ function removeCard(cardId) {
   if (!card) return;
   state.cards = state.cards.filter((c) => c.id !== cardId);
   state.offers = state.offers.filter((o) => o.cardId !== cardId);
+  saveState();
+  renderAll();
+}
+
+function replaceCard(oldCardId, newCatalogCard) {
+  state.cards = state.cards.filter((c) => c.id !== oldCardId);
+  state.offers = state.offers.filter((o) => o.cardId !== oldCardId);
+  if (!state.cards.some((c) => c.id === newCatalogCard.id)) {
+    state.cards.push(JSON.parse(JSON.stringify(newCatalogCard)));
+  }
   saveState();
   renderAll();
 }

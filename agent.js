@@ -285,12 +285,131 @@ export function evaluatePurchase(query, wallet) {
 
   results.sort((a, b) => b.totalValue - a.totalValue || b.effectiveReturnPct - a.effectiveReturnPct);
 
+  // Check if an unowned card in the user's region would beat their best owned card
+  let catalogUpgradeTip = null;
+  if (results[0]) {
+    const region = results[0].card.region || 'UK';
+    const ownedIds = new Set(cards.map((c) => c.id));
+    const unowned = CARD_CATALOG.filter((c) => c.region === region && !ownedIds.has(c.id));
+    if (unowned.length > 0) {
+      const unownedEval = unowned
+        .map((c) => {
+          const r = c.rates?.[parsed.category] ?? c.rates?.other ?? 1;
+          const val = (parsed.amount * r * (c.pointValueCents ?? 1)) / 100;
+          const pct = (val / parsed.amount) * 100;
+          return { card: c, totalValue: val, effectiveReturnPct: pct };
+        })
+        .sort((a, b) => b.totalValue - a.totalValue);
+
+      const topUnowned = unownedEval[0];
+      if (topUnowned && topUnowned.totalValue > results[0].totalValue + 0.05) {
+        catalogUpgradeTip = {
+          card: topUnowned.card,
+          totalValue: topUnowned.totalValue,
+          effectiveReturnPct: topUnowned.effectiveReturnPct,
+          extraValue: topUnowned.totalValue - results[0].totalValue
+        };
+      }
+    }
+  }
+
   return {
     parsed,
     best: results[0] || null,
     alternatives: results.slice(1),
-    results
+    results,
+    catalogUpgradeTip
   };
+}
+
+function getEffectiveRatePct(card, category = 'other') {
+  const rate = card.rates?.[category] ?? card.rates?.other ?? 0;
+  return rate * (card.pointValueCents ?? 1.0);
+}
+
+export function getCardOptimizationHint(card, ownedCards = [], country = 'UK') {
+  const ownedIds = new Set(ownedCards.map((c) => c.id));
+  const region = country === 'ALL' ? (card.region || 'UK') : country;
+  const candidates = CARD_CATALOG.filter((c) => c.region === region && !ownedIds.has(c.id));
+
+  const currentBase = getEffectiveRatePct(card, 'other');
+  const currentBestCat = Math.max(
+    currentBase,
+    ...Object.keys(card.rates || {}).map((cat) => getEffectiveRatePct(card, cat))
+  );
+
+  // Prefer fee-free or same-tier replacements first, then overall higher return
+  let bestReplacement = null;
+  let bestGain = 0;
+
+  for (const cand of candidates) {
+    const candBase = getEffectiveRatePct(cand, 'other');
+    const candGrocery = getEffectiveRatePct(cand, 'groceries');
+    const gain = Math.max(candBase - currentBase, candGrocery - currentBestCat);
+    if (candBase > currentBase && gain > bestGain) {
+      bestGain = gain;
+      bestReplacement = {
+        card: cand,
+        reason: `Replace for ${candBase.toFixed(1)}% base return (vs ${currentBase.toFixed(1)}%)`
+      };
+    }
+  }
+
+  if (!bestReplacement && currentBase < 1.0) {
+    const fallback = candidates.find((c) => getEffectiveRatePct(c, 'other') >= 1.0);
+    if (fallback) {
+      bestReplacement = {
+        card: fallback,
+        reason: `Replace for ${getEffectiveRatePct(fallback, 'other').toFixed(1)}% everyday return`
+      };
+    }
+  }
+
+  return bestReplacement;
+}
+
+export function getWalletGapRecommendations(ownedCards = [], country = 'UK') {
+  if (ownedCards.length === 0) return [];
+  const ownedIds = new Set(ownedCards.map((c) => c.id));
+  const region = country === 'ALL' ? 'UK' : country;
+  const unowned = CARD_CATALOG.filter((c) => c.region === region && !ownedIds.has(c.id));
+  if (unowned.length === 0) return [];
+
+  const targetCategories = [
+    { id: 'groceries', label: 'Groceries' },
+    { id: 'dining', label: 'Dining' },
+    { id: 'flights', label: 'Flights' },
+    { id: 'other', label: 'Everyday Spend' }
+  ];
+
+  const recs = [];
+  const seenIds = new Set();
+
+  for (const cat of targetCategories) {
+    const currentBest = Math.max(...ownedCards.map((c) => getEffectiveRatePct(c, cat.id)));
+    let bestUnowned = null;
+    let bestPct = currentBest;
+
+    for (const cand of unowned) {
+      const pct = getEffectiveRatePct(cand, cat.id);
+      if (pct > bestPct + 0.25) {
+        bestPct = pct;
+        bestUnowned = cand;
+      }
+    }
+
+    if (bestUnowned && !seenIds.has(bestUnowned.id)) {
+      seenIds.add(bestUnowned.id);
+      recs.push({
+        card: bestUnowned,
+        categoryLabel: cat.label,
+        currentPct: currentBest,
+        newPct: bestPct
+      });
+    }
+  }
+
+  return recs.slice(0, 2);
 }
 
 export function matchCatalogCards(text, country = 'UK') {
