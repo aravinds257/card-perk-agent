@@ -365,13 +365,23 @@ export const CARD_CATALOG = [
     theme: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 60%, #1e40af 100%)',
     textColor: '#ffffff',
     rates: {
-      groceries: 1,
-      dining: 1,
-      transit: 1,
-      gas: 1,
-      other: 1
+      groceries: 2,
+      dining: 2,
+      transit: 2,
+      gas: 2,
+      other: 0
     },
-    builtInOffers: []
+    builtInOffers: [
+      {
+        id: 'chase-uk-2pct-cap',
+        title: '2% Cashback (up to £20/mo)',
+        merchant: 'UK Groceries, Dining, Transport & Fuel',
+        category: 'groceries',
+        type: 'percent',
+        value: 2,
+        description: '2% cashback on UK groceries, dining, transport & EV/fuel (max £20/mo; requires £1,000+ saver balance & 15 payments/mo).'
+      }
+    ]
   },
   {
     id: 'hsbc-premier-uk',
