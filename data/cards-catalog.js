@@ -26,7 +26,7 @@ export const CURRENCIES = {
 };
 
 export const CARD_CATALOG = [
-  // === UK CARDS ===
+  // === UK AMEX CARDS ===
   {
     id: 'amex-gold-uk',
     name: 'Amex Preferred Rewards Gold',
@@ -95,6 +95,50 @@ export const CARD_CATALOG = [
     ]
   },
   {
+    id: 'amex-plat-cashback-uk',
+    name: 'Amex Cashback Everyday Card',
+    issuer: 'American Express UK',
+    network: 'Amex',
+    region: 'UK',
+    currency: 'GBP',
+    pointName: 'Cashback',
+    pointValueCents: 1.0,
+    annualFee: '£0',
+    theme: 'linear-gradient(135deg, #64748b 0%, #475569 60%, #1e293b 100%)',
+    textColor: '#ffffff',
+    rates: {
+      other: 1
+    },
+    builtInOffers: [
+      {
+        id: 'amex-cashback-everyday-tier',
+        title: '0.5% to 1% Tiered Cashback',
+        merchant: 'All Spend',
+        category: 'other',
+        type: 'percent',
+        value: 1,
+        description: '0.5% cashback up to £10,000/yr, 1% above £10,000/yr (5% intro up to £125).'
+      }
+    ]
+  },
+  {
+    id: 'amex-plat-cashback-paid-uk',
+    name: 'Amex Platinum Cashback Credit Card',
+    issuer: 'American Express UK',
+    network: 'Amex',
+    region: 'UK',
+    currency: 'GBP',
+    pointName: 'Cashback',
+    pointValueCents: 1.0,
+    annualFee: '£25',
+    theme: 'linear-gradient(135deg, #94a3b8 0%, #475569 60%, #0f172a 100%)',
+    textColor: '#ffffff',
+    rates: {
+      other: 1.25
+    },
+    builtInOffers: []
+  },
+  {
     id: 'ba-amex-pp-uk',
     name: 'BA Amex Premium Plus',
     issuer: 'American Express UK',
@@ -133,22 +177,65 @@ export const CARD_CATALOG = [
     builtInOffers: []
   },
   {
-    id: 'amex-plat-cashback-uk',
-    name: 'Amex Platinum Cashback Everyday',
+    id: 'amex-rewards-uk',
+    name: 'Amex Rewards Credit Card (Free)',
     issuer: 'American Express UK',
     network: 'Amex',
     region: 'UK',
     currency: 'GBP',
-    pointName: 'Cashback',
+    pointName: 'Membership Rewards',
     pointValueCents: 1.0,
     annualFee: '£0',
-    theme: 'linear-gradient(135deg, #64748b 0%, #475569 60%, #1e293b 100%)',
+    theme: 'linear-gradient(135deg, #0284c7 0%, #0369a1 60%, #0f172a 100%)',
     textColor: '#ffffff',
     rates: {
       other: 1
     },
     builtInOffers: []
   },
+  {
+    id: 'amex-nectar-uk',
+    name: 'Nectar Credit Card (Amex)',
+    issuer: 'American Express UK',
+    network: 'Amex',
+    region: 'UK',
+    currency: 'GBP',
+    pointName: 'Nectar Points',
+    pointValueCents: 0.5,
+    annualFee: '£30',
+    theme: 'linear-gradient(135deg, #7c3aed 0%, #5b21b6 60%, #2e1065 100%)',
+    textColor: '#ffffff',
+    rates: {
+      groceries: 3,
+      other: 2
+    },
+    merchantOverrides: {
+      sainsburys: 3,
+      'sainsbury\'s': 3,
+      argos: 3
+    },
+    builtInOffers: []
+  },
+  {
+    id: 'amex-marriott-uk',
+    name: 'Marriott Bonvoy Amex (UK)',
+    issuer: 'American Express UK',
+    network: 'Amex',
+    region: 'UK',
+    currency: 'GBP',
+    pointName: 'Bonvoy Points',
+    pointValueCents: 0.6,
+    annualFee: '£95',
+    theme: 'linear-gradient(135deg, #991b1b 0%, #7f1d1d 60%, #450a0a 100%)',
+    textColor: '#ffffff',
+    rates: {
+      hotels: 6,
+      other: 2
+    },
+    builtInOffers: []
+  },
+
+  // === UK HIGH-STREET & AIRLINE CARDS ===
   {
     id: 'barclaycard-avios-plus-uk',
     name: 'Barclaycard Avios Plus',
@@ -163,6 +250,23 @@ export const CARD_CATALOG = [
     textColor: '#ffffff',
     rates: {
       other: 1.5
+    },
+    builtInOffers: []
+  },
+  {
+    id: 'barclaycard-avios-free-uk',
+    name: 'Barclaycard Avios (Free)',
+    issuer: 'Barclaycard UK',
+    network: 'Mastercard',
+    region: 'UK',
+    currency: 'GBP',
+    pointName: 'Avios',
+    pointValueCents: 1.2,
+    annualFee: '£0',
+    theme: 'linear-gradient(135deg, #38bdf8 0%, #0284c7 60%, #075985 100%)',
+    textColor: '#ffffff',
+    rates: {
+      other: 1
     },
     builtInOffers: []
   },
@@ -234,6 +338,26 @@ export const CARD_CATALOG = [
     builtInOffers: []
   },
   {
+    id: 'hsbc-premier-world-elite-uk',
+    name: 'HSBC Premier World Elite',
+    issuer: 'HSBC UK',
+    network: 'Mastercard',
+    region: 'UK',
+    currency: 'GBP',
+    pointName: 'Premier Points',
+    pointValueCents: 1.0,
+    annualFee: '£290',
+    theme: 'linear-gradient(135deg, #18181b 0%, #27272a 60%, #09090b 100%)',
+    textColor: '#ffffff',
+    rates: {
+      travel: 3,
+      flights: 3,
+      hotels: 3,
+      other: 1.5
+    },
+    builtInOffers: []
+  },
+  {
     id: 'virgin-reward-plus-uk',
     name: 'Virgin Atlantic Reward+',
     issuer: 'Virgin Money UK',
@@ -251,6 +375,208 @@ export const CARD_CATALOG = [
     },
     merchantOverrides: {
       'virgin atlantic': 3
+    },
+    builtInOffers: []
+  },
+  {
+    id: 'virgin-reward-free-uk',
+    name: 'Virgin Atlantic Reward (Free)',
+    issuer: 'Virgin Money UK',
+    network: 'Mastercard',
+    region: 'UK',
+    currency: 'GBP',
+    pointName: 'Virgin Points',
+    pointValueCents: 1.1,
+    annualFee: '£0',
+    theme: 'linear-gradient(135deg, #f43f5e 0%, #be123c 60%, #881337 100%)',
+    textColor: '#ffffff',
+    rates: {
+      flights: 1.5,
+      other: 0.75
+    },
+    builtInOffers: []
+  },
+  {
+    id: 'santander-edge-uk',
+    name: 'Santander Edge Credit Card',
+    issuer: 'Santander UK',
+    network: 'Mastercard',
+    region: 'UK',
+    currency: 'GBP',
+    pointName: 'Cashback',
+    pointValueCents: 1.0,
+    annualFee: '£36 (£3/mo)',
+    theme: 'linear-gradient(135deg, #ef4444 0%, #b91c1c 60%, #7f1d1d 100%)',
+    textColor: '#ffffff',
+    rates: {
+      groceries: 1,
+      transit: 1,
+      other: 1
+    },
+    builtInOffers: []
+  },
+  {
+    id: 'lloyds-cashback-uk',
+    name: 'Lloyds Bank Cashback Credit Card',
+    issuer: 'Lloyds Bank UK',
+    network: 'Mastercard',
+    region: 'UK',
+    currency: 'GBP',
+    pointName: 'Cashback',
+    pointValueCents: 1.0,
+    annualFee: '£0',
+    theme: 'linear-gradient(135deg, #16a34a 0%, #15803d 60%, #14532d 100%)',
+    textColor: '#ffffff',
+    rates: {
+      other: 0.5
+    },
+    builtInOffers: []
+  },
+  {
+    id: 'natwest-reward-uk',
+    name: 'NatWest Reward Credit Card',
+    issuer: 'NatWest UK',
+    network: 'Mastercard',
+    region: 'UK',
+    currency: 'GBP',
+    pointName: 'MyRewards',
+    pointValueCents: 1.0,
+    annualFee: '£24',
+    theme: 'linear-gradient(135deg, #6d28d9 0%, #4c1d95 60%, #2e1065 100%)',
+    textColor: '#ffffff',
+    rates: {
+      groceries: 1,
+      other: 0.25
+    },
+    builtInOffers: []
+  },
+  {
+    id: 'halifax-clarity-uk',
+    name: 'Halifax Clarity Credit Card',
+    issuer: 'Halifax UK',
+    network: 'Mastercard',
+    region: 'UK',
+    currency: 'GBP',
+    pointName: '0% FX Travel',
+    pointValueCents: 1.0,
+    annualFee: '£0',
+    theme: 'linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 60%, #172554 100%)',
+    textColor: '#ffffff',
+    rates: {
+      travel: 0.5,
+      other: 0.2
+    },
+    builtInOffers: [
+      {
+        id: 'halifax-0fx',
+        title: '0% Foreign Transaction Fees',
+        merchant: 'Abroad / Foreign Currency',
+        category: 'travel',
+        type: 'percent',
+        value: 2.99,
+        description: 'Fee-free spending abroad at Mastercard exchange rates.'
+      }
+    ]
+  },
+  {
+    id: 'nationwide-member-uk',
+    name: 'Nationwide Member Credit Card',
+    issuer: 'Nationwide UK',
+    network: 'Visa',
+    region: 'UK',
+    currency: 'GBP',
+    pointName: 'Cashback / 0% FX',
+    pointValueCents: 1.0,
+    annualFee: '£0',
+    theme: 'linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #dc2626 100%)',
+    textColor: '#ffffff',
+    rates: {
+      other: 0.5
+    },
+    builtInOffers: []
+  },
+  {
+    id: 'john-lewis-uk',
+    name: 'John Lewis Partnership Card',
+    issuer: 'John Lewis Finance',
+    network: 'Mastercard',
+    region: 'UK',
+    currency: 'GBP',
+    pointName: 'Partnership Points',
+    pointValueCents: 1.0,
+    annualFee: '£0',
+    theme: 'linear-gradient(135deg, #065f46 0%, #047857 60%, #064e3b 100%)',
+    textColor: '#ffffff',
+    rates: {
+      groceries: 1,
+      online_shopping: 1,
+      other: 0.2
+    },
+    merchantOverrides: {
+      'john lewis': 1.25,
+      waitrose: 1.25
+    },
+    builtInOffers: []
+  },
+  {
+    id: 'ms-rewards-uk',
+    name: 'M&S Rewards Credit Card',
+    issuer: 'M&S Bank',
+    network: 'Mastercard',
+    region: 'UK',
+    currency: 'GBP',
+    pointName: 'M&S Points',
+    pointValueCents: 1.0,
+    annualFee: '£0',
+    theme: 'linear-gradient(135deg, #1f2937 0%, #111827 60%, #030712 100%)',
+    textColor: '#ffffff',
+    rates: {
+      groceries: 1,
+      other: 0.2
+    },
+    merchantOverrides: {
+      'm&s': 1,
+      'marks & spencer': 1
+    },
+    builtInOffers: []
+  },
+  {
+    id: 'tesco-clubcard-uk',
+    name: 'Tesco Bank Clubcard Credit Card',
+    issuer: 'Tesco Bank',
+    network: 'Mastercard',
+    region: 'UK',
+    currency: 'GBP',
+    pointName: 'Clubcard Points',
+    pointValueCents: 1.0,
+    annualFee: '£0',
+    theme: 'linear-gradient(135deg, #00539f 0%, #003a70 60%, #002344 100%)',
+    textColor: '#ffffff',
+    rates: {
+      groceries: 1.25,
+      other: 0.25
+    },
+    merchantOverrides: {
+      tesco: 1.25
+    },
+    builtInOffers: []
+  },
+  {
+    id: 'yonder-uk',
+    name: 'Yonder Credit Card (UK)',
+    issuer: 'Yonder',
+    network: 'Mastercard',
+    region: 'UK',
+    currency: 'GBP',
+    pointName: 'Yonder Points',
+    pointValueCents: 1.0,
+    annualFee: '£0–£15/mo',
+    theme: 'linear-gradient(135deg, #ec4899 0%, #be185d 60%, #831843 100%)',
+    textColor: '#ffffff',
+    rates: {
+      dining: 5,
+      entertainment: 5,
+      other: 1
     },
     builtInOffers: []
   },
@@ -281,6 +607,52 @@ export const CARD_CATALOG = [
       }
     ]
   },
+  {
+    id: 'starling-uk',
+    name: 'Starling Bank Debit Card',
+    issuer: 'Starling Bank UK',
+    network: 'Mastercard',
+    region: 'UK',
+    currency: 'GBP',
+    pointName: '0% FX Travel',
+    pointValueCents: 1.0,
+    annualFee: '£0',
+    theme: 'linear-gradient(135deg, #6935d3 0%, #4c1d95 60%, #1e1b4b 100%)',
+    textColor: '#ffffff',
+    rates: {
+      other: 0.1
+    },
+    builtInOffers: [
+      {
+        id: 'starling-0fx',
+        title: '0% Foreign Transaction Fees',
+        merchant: 'Abroad / Foreign Currency',
+        category: 'travel',
+        type: 'percent',
+        value: 2.99,
+        description: 'Fee-free spending abroad at Mastercard exchange rates.'
+      }
+    ]
+  },
+  {
+    id: 'revolut-uk',
+    name: 'Revolut UK (RevPoints)',
+    issuer: 'Revolut UK',
+    network: 'Visa',
+    region: 'UK',
+    currency: 'GBP',
+    pointName: 'RevPoints',
+    pointValueCents: 1.0,
+    annualFee: '£0–£45/mo',
+    theme: 'linear-gradient(135deg, #191c1f 0%, #2d333b 60%, #0d1117 100%)',
+    textColor: '#ffffff',
+    rates: {
+      travel: 1,
+      other: 0.5
+    },
+    builtInOffers: []
+  },
+
   // === US & INDIA CARDS (Optional) ===
   {
     id: 'amex-gold-us',
