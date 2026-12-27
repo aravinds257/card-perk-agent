@@ -635,7 +635,41 @@ function handleUserInput(rawText) {
     return;
   }
 
-  // 4. List cards / offers
+  // 4. List cards / offers / wallet optimization check
+  if (/\b(missing out|what am i missing|check my cards|optimize|which card should i add|upgrade my cards|better cards)\b/i.test(lower)) {
+    if (state.cards.length === 0) {
+      pushAgentMessage("You haven't added any cards yet! Tell me which cards you own or tap a few below so I can check what you're missing out on.", {
+        showOnboardingPicks: true
+      });
+    } else {
+      const gaps = getWalletGapRecommendations(state.cards, selectedCountry);
+      const replacements = state.cards
+        .map((c) => ({ card: c, hint: getCardOptimizationHint(c, state.cards, selectedCountry) }))
+        .filter((x) => x.hint);
+
+      const lines = [`I checked your ${state.cards.length} card(s) (${state.cards.map((c) => c.name).join(', ')}):`];
+      if (gaps.length > 0) {
+        lines.push('\n📈 Best cards to add:');
+        for (const g of gaps) {
+          lines.push(`• ${g.card.name} — lifts ${g.categoryLabel} from ${g.currentPct.toFixed(1)}% → ${g.newPct.toFixed(1)}%`);
+        }
+      }
+      if (replacements.length > 0) {
+        lines.push('\n🔄 Better replacements for current cards:');
+        for (const r of replacements) {
+          lines.push(`• Replace ${r.card.name} → ${r.hint.card.name} (${r.hint.reason})`);
+        }
+      }
+      if (gaps.length === 0 && replacements.length === 0) {
+        lines.push('\n✅ Your wallet is already well-optimized across key categories!');
+      }
+      pushAgentMessage(lines.join('\n'));
+    }
+    saveState();
+    renderAll();
+    return;
+  }
+
   if (/\b(what cards|my cards|list cards|show cards)\b/i.test(lower)) {
     if (state.cards.length === 0) {
       pushAgentMessage("You haven't added any cards yet. Tell me which cards you own or click '+ Add Card'.", {
