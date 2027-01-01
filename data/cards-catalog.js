@@ -52,6 +52,15 @@ export const CARD_CATALOG = [
         type: 'credit',
         value: 5,
         description: 'Two £5 statement credits per month on eligible Deliveroo orders (£10/mo total).'
+      },
+      {
+        id: 'amex-gold-jan27-bonus',
+        title: 'Jan 2027 Welcome: 30k MR + £100 Selfridges (by 12 Jan)',
+        merchant: 'Selfridges / Welcome Bonus',
+        category: 'online_shopping',
+        type: 'credit',
+        value: 100,
+        description: 'Boosted until 12 Jan 2027: 30,000 MR points + £100 Selfridges eGift Card on £3k spend in 3 months.'
       }
     ]
   },
@@ -91,6 +100,15 @@ export const CARD_CATALOG = [
         type: 'credit',
         value: 50,
         description: '£50 credit Jan–Jun and £50 Jul–Dec at Harvey Nichols.'
+      },
+      {
+        id: 'amex-plat-jan27-bonus',
+        title: 'Jan 2027 Welcome: 80k MR + £150 Selfridges (by 12 Jan)',
+        merchant: 'Selfridges / Welcome Bonus',
+        category: 'online_shopping',
+        type: 'credit',
+        value: 150,
+        description: 'Boosted until 12 Jan 2027: 80,000 MR points (85k referral) + £150 Selfridges eGift Card on £6k spend in 3 months.'
       }
     ]
   },
@@ -152,12 +170,22 @@ export const CARD_CATALOG = [
     textColor: '#ffffff',
     rates: {
       flights: 3,
-      other: 1.5
+      other: 1.25
     },
     merchantOverrides: {
       'british airways': 3
     },
-    builtInOffers: []
+    builtInOffers: [
+      {
+        id: 'ba-pp-jan27-promo',
+        title: 'Jan 2027: 30k Avios Welcome + 25% BA Holidays Back',
+        merchant: 'British Airways / BA Holidays',
+        category: 'flights',
+        type: 'percent',
+        value: 25,
+        description: '30,000 Avios welcome on £6k/3mo; 25% Avios back on BA Holidays w/ Companion Voucher (until 31 Mar 2027); Tier Points promo ends 25 Jan 2027.'
+      }
+    ]
   },
   {
     id: 'ba-amex-free-uk',
@@ -521,11 +549,23 @@ export const CARD_CATALOG = [
     theme: 'linear-gradient(135deg, #ef4444 0%, #b91c1c 60%, #7f1d1d 100%)',
     textColor: '#ffffff',
     rates: {
+      dining: 3,
+      transit: 3,
+      travel: 3,
       groceries: 1,
-      transit: 1,
       other: 1
     },
-    builtInOffers: []
+    builtInOffers: [
+      {
+        id: 'santander-edge-cc-3pct',
+        title: '3% Yr 1 on Everyday Travel, Dining & Takeaways',
+        merchant: 'Travel / Dining / Takeaways',
+        category: 'dining',
+        type: 'percent',
+        value: 3,
+        description: 'Up to 3% cashback on everyday travel, eating out & takeaways in year 1.'
+      }
+    ]
   },
   {
     id: 'lloyds-cashback-uk',
@@ -699,6 +739,33 @@ export const CARD_CATALOG = [
         type: 'percent',
         value: 2.99,
         description: '0% foreign exchange fees worldwide and worldwide family travel insurance on Full tier.'
+      }
+    ]
+  },
+  {
+    id: 'monzo-aura-uk',
+    name: 'Monzo Aura Credit Card',
+    issuer: 'Monzo UK',
+    network: 'Mastercard',
+    region: 'UK',
+    currency: 'GBP',
+    pointName: 'Uncapped Cashback',
+    pointValueCents: 1.0,
+    annualFee: '£15/mo',
+    theme: 'linear-gradient(135deg, #fb7185 0%, #e11d48 60%, #881337 100%)',
+    textColor: '#ffffff',
+    rates: {
+      other: 1
+    },
+    builtInOffers: [
+      {
+        id: 'monzo-aura-perks',
+        title: 'Uncapped Cashback & Investment Rewards',
+        merchant: 'All Spend',
+        category: 'other',
+        type: 'percent',
+        value: 1,
+        description: 'Paid credit card tier (£15/mo) with uncapped cashback & investment-linked rewards.'
       }
     ]
   },
